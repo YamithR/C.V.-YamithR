@@ -25,6 +25,16 @@ const contactosRed = [
         foto: 'assets/img/Networking/Lilan.jpg',
         fotoJuntos: 'assets/img/Networking/Lilan-y-Yamith.jpg',
         },
+    {
+        nombre: 'Mateo Castro Villegas',
+        profesion: 'Ing. Mecatrónico',
+        especialidad: 'IA aplicada',
+        ambito: 'Ingeniería',
+        color: '#4338ca',
+        foto: 'assets/img/Networking/Mateo.jpg',
+        fotoJuntos: 'assets/img/Networking/Mateo-y-Yamith.jpg',
+        enlace: 'https://theo272004.github.io/mi-cv-web/'
+    },
     /*
     // --- Ejemplos: reemplaza nombre (y añade foto / fotoJuntos / enlace cuando las tengas) ---
     {
@@ -88,7 +98,7 @@ const contactosRed = [
 ];
 
 // Cuántos contactos se muestran a la vez
-const contactosPorConjunto = 3;
+const contactosPorConjunto = 2;
 
 (function iniciarNetworking() {
     const boton = document.getElementById('netBoton');
@@ -111,7 +121,7 @@ const contactosPorConjunto = 3;
     // Con más contactos el arco se abre más para que no se encimen.
     const angulos = (n) => {
         if (n === 1) return [0];
-        const mitad = Math.min(85, Math.max(50, 12.5 * (n - 1)));
+        const mitad = Math.min(25, Math.max(50, 12.5 * (n - 1)));
         return Array.from({ length: n }, (_, i) => -mitad + (2 * mitad) * (i / (n - 1)));
     };
     const iniciales = (nombre) => nombre.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('');
