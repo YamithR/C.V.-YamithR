@@ -826,13 +826,19 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="cvAtsModalLabel"><i class="bi bi-file-earmark-pdf"></i> C.V. ATS Format</h5>
-                    <a href="assets/docs/CV_ATS/CV-YamithJRA2026.pdf" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm ms-auto me-2">
+                    <!-- Versiones del C.V.: para agregar otra, copia un botón y cambia data-cv (ruta del PDF).
+                         data-idioma ("es" / "en") indica cuál se abre según el idioma de la página. -->
+                    <div class="cv-versiones" role="group" aria-label="Elegir versión del C.V.">
+                        <button type="button" class="cert-filtro" translate="no" data-idioma="es" data-cv="assets/docs/CV_ATS/CV-YamithJRA-ES.pdf" aria-pressed="false">Español</button>
+                        <button type="button" class="cert-filtro" translate="no" data-idioma="en" data-cv="assets/docs/CV_ATS/CV-YamithJRA-EN.pdf" aria-pressed="false">English</button>
+                    </div>
+                    <a id="cvAtsAbrir" href="assets/docs/CV_ATS/CV-YamithJRA-ES.pdf" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm ms-auto me-2">
                         <i class="bi bi-box-arrow-up-right"></i> Abrir en otra pestaña
                     </a>
                     <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body p-0">
-                    <iframe id="cvAtsFrame" title="C.V. ATS Format - Yamith Romero" data-src="assets/docs/CV_ATS/CV-YamithJRA2026.pdf" style="width: 100%; height: 80vh; border: 0;"></iframe>
+                    <iframe id="cvAtsFrame" title="C.V. ATS Format - Yamith Romero" style="width: 100%; height: 80vh; border: 0;"></iframe>
                 </div>
             </div>
         </div>
@@ -851,11 +857,35 @@
     <script src="js/secciones.js"></script>
     <script src="js/networking.js"></script>
     <script>
-        // C.V. ATS: cargar el PDF solo cuando se abra el modal
-        document.getElementById('cvAtsModal').addEventListener('show.bs.modal', function () {
-            var frame = document.getElementById('cvAtsFrame');
-            if (!frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
-        });
+        // C.V. ATS: el PDF se carga al abrir el modal y se puede cambiar de versión
+        (function () {
+            var modal = document.getElementById('cvAtsModal');
+            var botones = modal.querySelectorAll('[data-cv]');
+            var elegido = null; // versión que escogió el visitante; si no, la del idioma de la página
+
+            function mostrar(boton) {
+                var ruta = boton.dataset.cv;
+                botones.forEach(function (b) {
+                    b.classList.toggle('is-activo', b === boton);
+                    b.setAttribute('aria-pressed', b === boton ? 'true' : 'false');
+                });
+                document.getElementById('cvAtsAbrir').href = ruta;
+                var frame = document.getElementById('cvAtsFrame');
+                if (frame.getAttribute('src') === ruta) return;
+                // Se reemplaza el iframe para que cambiar de PDF no llene el historial del botón "atrás"
+                var nuevo = frame.cloneNode(false);
+                nuevo.setAttribute('src', ruta);
+                frame.replaceWith(nuevo);
+            }
+
+            botones.forEach(function (b) {
+                b.addEventListener('click', function () { elegido = b; mostrar(b); });
+            });
+            modal.addEventListener('show.bs.modal', function () {
+                var idioma = document.documentElement.lang;
+                mostrar(elegido || modal.querySelector('[data-idioma="' + idioma + '"]') || botones[0]);
+            });
+        })();
     </script>
     <script src="js/footers-control.js"></script>
     <script src="js/i18n.js" data-pagina="index"></script>

@@ -293,6 +293,7 @@
     "iD": "iD",
     "CvLAC": "CvLAC",
     "C.V. ATS Format": "C.V. ATS Format",
+    "Elegir versión del C.V.": "Choose CV version",
     "Abrir en otra pestaña": "Open in new tab",
     "Yamith Juseth Romero Aldana. Ingeniero Mecatrónico.": "Yamith Juseth Romero Aldana. Mechatronics Engineer.",
     "Publicado en GitHub Pages • Actualizado:": "Published on GitHub Pages • Updated:",

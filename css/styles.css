@@ -1311,6 +1311,20 @@ footer::before {
 #cvAtsModal .modal-header {
     border-bottom: 1px solid var(--border);
     gap: 0.5rem;
+    flex-wrap: wrap;
+}
+/* Selector de versión del C.V. (píldoras como los filtros de certificaciones) */
+.cv-versiones {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-left: 0.75rem;
+}
+@media (max-width: 575.98px) {
+    /* Primera fila: título y X; segunda: versiones y "Abrir en otra pestaña" */
+    #cvAtsModal .btn-close { order: 1; margin-left: auto !important; }
+    .cv-versiones { order: 2; width: 100%; margin-left: 0; }
+    #cvAtsAbrir { order: 3; margin: 0 !important; }
 }
 #cvAtsModal .modal-title {
     color: var(--text);
