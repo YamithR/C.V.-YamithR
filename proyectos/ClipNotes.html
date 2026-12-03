@@ -18,9 +18,12 @@
             <a class="navbar-brand" href="../index.html">
                 <i class="bi bi-person-circle"></i> Yamith Romero
             </a>
-            <button id="theme-toggle" class="btn btn-outline-light btn-sm ms-2">
+            <div class="modo-idioma modo-idioma-sm ms-2">
+                <button id="theme-toggle" class="btn btn-outline-light btn-sm">
                 <i class="bi bi-moon-fill"></i> <span>Modo Oscuro</span>
             </button>
+                <button type="button" id="lang-toggle" class="lang-toggle" data-cambiar-idioma translate="no" aria-label="View in English" title="View in English"><i class="bi bi-translate" aria-hidden="true"></i><span class="lang-codigo">EN</span></button>
+            </div>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -162,5 +165,6 @@
     <script src="../js/theme.js"></script>
     <script src="../js/proyectos.js"></script>
     <script src="../js/footers-control.js"></script>
+    <script src="../js/i18n.js" data-pagina="proyectos/ClipNotes"></script>
 </body>
 </html>

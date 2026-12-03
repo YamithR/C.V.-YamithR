@@ -85,9 +85,12 @@
                 
             </div>
             <div class="mt-4">
-                <button id="theme-toggle" class="btn btn-outline-light btn-custom">
-                    <i class="bi bi-sun-fill"></i> <span>Modo Claro</span>
-                </button>
+                <div class="modo-idioma">
+                    <button id="theme-toggle" class="btn btn-outline-light btn-custom">
+                        <i class="bi bi-sun-fill"></i> <span>Modo Claro</span>
+                    </button>
+                    <button type="button" id="lang-toggle" class="lang-toggle" data-cambiar-idioma translate="no" aria-label="View in English" title="View in English"><i class="bi bi-translate" aria-hidden="true"></i><span class="lang-codigo">EN</span></button>
+                </div>
             </div>
         </div>
     </header>
@@ -852,6 +855,7 @@
         });
     </script>
     <script src="js/footers-control.js"></script>
+    <script src="js/i18n.js" data-pagina="index"></script>
 
 
 </body>
