@@ -97,14 +97,51 @@
         <!-- Perfil -->
         <section id="perfil" class="mb-5">
             <h2 class="section-title">Perfil Profesional</h2>
-            <div class="row">
-                <div class="col-lg-10">
-                    <p class="lead fs-5">
-                        Soy ingeniero mecatrónico de la Universidad Autónoma del Caribe. Mi trabajo une el mundo físico con el digital: instrumento y controlo sistemas, programo el firmware que los gobierna y construyo el software que convierte sus datos en decisiones.
-                    </p>
-                    <p class="lead fs-5">
-                        La investigación aplicada me enseñó a medir con rigor, a validar lo que construyo y a explicarlo con claridad. El trabajo en campo, desde el simulador de la Armada hasta la apicultura y la operación portuaria, me dio criterio para entender el entorno real, coordinar con equipos y clientes de distintas áreas y entregar soluciones que funcionan fuera del laboratorio.
-                    </p>
+            <div class="nav cert-filtros perfil-filtros" id="perfilTabs" role="tablist" aria-label="Enfoque del perfil">
+                <button class="cert-filtro active" id="perfil-tab-general" data-bs-toggle="pill" data-bs-target="#perfil-general" type="button" role="tab" aria-controls="perfil-general" aria-selected="true"><i class="bi bi-person"></i> General</button>
+                <button class="cert-filtro" id="perfil-tab-tecnico" data-bs-toggle="pill" data-bs-target="#perfil-tecnico" type="button" role="tab" aria-controls="perfil-tecnico" aria-selected="false"><i class="bi bi-cpu"></i> Técnico</button>
+                <button class="cert-filtro" id="perfil-tab-negocio" data-bs-toggle="pill" data-bs-target="#perfil-negocio" type="button" role="tab" aria-controls="perfil-negocio" aria-selected="false"><i class="bi bi-graph-up-arrow"></i> Negocio</button>
+                <button class="cert-filtro" id="perfil-tab-potencial" data-bs-toggle="pill" data-bs-target="#perfil-potencial" type="button" role="tab" aria-controls="perfil-potencial" aria-selected="false"><i class="bi bi-rocket-takeoff"></i> Potencial</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="perfil-general" role="tabpanel" aria-labelledby="perfil-tab-general" tabindex="0">
+                    <div class="row">
+                        <div class="col-lg-10">
+                            <p class="lead fs-5">
+                                Soy ingeniero mecatrónico de la Universidad Autónoma del Caribe. Mi trabajo une el mundo físico con el digital: instrumento y controlo sistemas, programo el firmware que los gobierna y construyo el software que convierte sus datos en decisiones.
+                            </p>
+                            <p class="lead fs-5">
+                                La investigación aplicada me enseñó a medir con rigor, a validar lo que construyo y a explicarlo con claridad. El trabajo en campo, desde el simulador de la Armada hasta la apicultura y la operación portuaria, me dio criterio para entender el entorno real, coordinar con equipos y clientes de distintas áreas y entregar soluciones que funcionan fuera del laboratorio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="perfil-tecnico" role="tabpanel" aria-labelledby="perfil-tab-tecnico" tabindex="0">
+                    <div class="row">
+                        <div class="col-lg-10">
+                            <p class="lead fs-5">
+                                Ingeniero Mecatrónico con <span data-exp-anios>3 años</span> de experiencia especializado en el desarrollo de sistemas embebidos, IoT industrial y automatización de hardware. Experto en el ciclo de vida completo de proyectos mecatrónicos, desde el diseño de firmware (C/C++, microcontroladores) hasta la integración de sistemas de control y lógica programable (PLC). Poseo un sólido dominio técnico en la instrumentación, adquisición de datos (sensores, protocolos industriales como Modbus o MQTT) y automatización de procesos mediante scripting (Python). Mi perfil se orienta a la convergencia entre la infraestructura física y la inteligencia de datos, con capacidad para estructurar datasets y desplegar dashboards analíticos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="perfil-negocio" role="tabpanel" aria-labelledby="perfil-tab-negocio" tabindex="0">
+                    <div class="row">
+                        <div class="col-lg-10">
+                            <p class="lead fs-5">
+                                Ingeniero Mecatrónico con <span data-exp-anios>3 años</span> de experiencia, enfocado en la optimización operativa mediante la integración tecnológica. Especialista en transformar requerimientos de campo en soluciones de ingeniería robustas que mejoran la eficiencia de procesos, incluyendo la automatización de flujos de trabajo internos y el despliegue de soluciones de monitoreo inteligente (IoT). Con una mentalidad orientada a la toma de decisiones basada en datos, traduzco variables físicas complejas en reportes y visualizaciones accionables para la gestión de proyectos. Capaz de liderar la coordinación entre equipos técnicos y clientes finales para asegurar la escalabilidad y fiabilidad de los sistemas instalados.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="perfil-potencial" role="tabpanel" aria-labelledby="perfil-tab-potencial" tabindex="0">
+                    <div class="row">
+                        <div class="col-lg-10">
+                            <p class="lead fs-5">
+                                Ingeniero Mecatrónico con <span data-exp-anios>3 años</span> de experiencia y un perfil multidisciplinario que une la tecnología operacional (OT) con la transformación digital. Mi trayectoria se caracteriza por la capacidad de adaptación en entornos de alta incertidumbre, como el sector marítimo y la investigación aplicada, destacando en la resolución de problemas complejos y la gestión de proyectos multidisciplinarios. Poseo habilidades comunicativas avanzadas (bilingüe Inglés/Español) y un enfoque proactivo hacia la innovación, facilitando la transferencia de conocimiento técnico y la mejora continua de procesos. Busco aportar mi capacidad analítica y mi visión sistémica para escalar soluciones tecnológicas en equipos de alto rendimiento.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -155,7 +192,7 @@
                  La duración, la barra de progreso y el resumen superior se calculan solas (js/main.js).
                  Para añadir imágenes, incluye un bloque <details class="tl-carpeta"> como en los ejemplos . -->
             <div class="estilo-a estilo-c is-collapsed">
-                <div class="tl-resumen"></div>
+                <div class="tl-resumen" data-total="Formación acumulada"></div>
                 <ol class="tl">
                 <li class="tl-item" data-inicio="2026-08" data-fin="2026-10">
                     <div class="tl-periodo">
@@ -342,152 +379,6 @@
             </div>
         </section>
 
-        <!-- Certificaciones - Constancias - Menciones
-             Cada documento es un <article class="cert-item" data-tipo="...">, con data-tipo:
-             "certificacion", "constancia" o "mencion". Los contadores de los filtros se calculan solos.
-             Para enlazar el PDF, usa <a class="cert-ver" href="certificados/archivo.pdf" ...>.
-             Texto opcional: <p class="cert-desc">. Tarjeta a todo el ancho: clase "cert-item--ancho". -->
-        <section id="certificaciones" class="mb-5 cert-seccion">
-            <h2 class="section-title">Certificaciones - Constancias - Menciones</h2>
-            <div class="cert-filtros" role="group" aria-label="Filtrar por tipo">
-                <button type="button" class="cert-filtro is-activo" data-filtro="todos" aria-pressed="true">Todos <span class="cert-num"></span></button>
-                <button type="button" class="cert-filtro" data-filtro="certificacion" aria-pressed="false"><i class="bi bi-patch-check"></i> Certificaciones <span class="cert-num"></span></button>
-                <button type="button" class="cert-filtro" data-filtro="constancia" aria-pressed="false"><i class="bi bi-file-earmark-text"></i> Constancias <span class="cert-num"></span></button>
-                <button type="button" class="cert-filtro" data-filtro="mencion" aria-pressed="false"><i class="bi bi-trophy"></i> Menciones <span class="cert-num"></span></button>
-            </div>
-            <div class="cert-grid">
-                <article class="cert-item" data-tipo="mencion">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-trophy"></i></div>
-                    <span class="cert-tipo">Mención</span>
-                    <div>
-                        <h6 class="cert-titulo">Tesis meritoria · Ingeniería Mecatrónica</h6>
-                        <p class="cert-emisor">Universidad Autónoma del Caribe · 2026</p>
-                        <p class="cert-desc">«Desarrollo de módulos didácticos para la caracterización y calibración de sensores industriales».</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/GraduadoIngMecatronico/Tesis Meritoria Ing.Mecatronico.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
-                </article>
-                <article class="cert-item" data-tipo="certificacion">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-person-vcard"></i></div>
-                    <span class="cert-tipo">Certificación</span>
-                    <div>
-                        <h6 class="cert-titulo">Matrícula Profesional · Ingeniería Mecatrónica</h6>
-                        <p class="cert-emisor">COPNIA · Abril 2026</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Certificaciones/Matricula-Profesional-COPNIA.jpeg" target="_blank" rel="noopener"><i class="bi bi-file-earmark-image"></i> Ver documento</a></div>
-                </article>
-                <article class="cert-item cert-item--ancho" data-tipo="certificacion">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-c-circle"></i></div>
-                    <span class="cert-tipo">Registro de software</span>
-                    <div>
-                        <h6 class="cert-titulo">14 registros de software · Ecosistema SensoraCore</h6>
-                        <p class="cert-emisor">Dirección Nacional de Derecho de Autor (DNDA) · Octubre 2025</p>
-                        <p class="cert-desc">Coautor de los programas de instrumentación y control con microcontroladores. Titular: Universidad Autónoma del Caribe.</p>
-                    </div>
-                    <!--<details class="cert-lista">
-                        <summary>Ver los 14 programas registrados</summary>
-                        <ul><li>SENSORA_IR Steering</li><li>SENSORA_Thermoregulation</li><li>SENSORA_Gas Regulation</li><li>SENSORA_Brightness</li><li>SENSORA_Color CNY</li><li>SENSORA_Color TCS</li><li>SENSORA_Connect</li><li>SENSORA_ESP Reading</li><li>SENSORA_Simple Angle</li><li>SENSORA_Angle Arm</li><li>SENSORA_Infrared</li><li>SENSORA_Capacitive</li><li>SENSORA_Ultrasonic</li><li>SENSORA_Optical Speed</li></ul>
-                    </details>-->
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Certificaciones/Registros-Software-DNDA-SensoraCore.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><a class="cert-ver" href="proyectos/SensoraCore.html"><i class="bi bi-box-arrow-up-right"></i> Ver proyecto</a></div>
-                </article>
-                <article class="cert-item" data-tipo="certificacion">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-shield-check"></i></div>
-                    <span class="cert-tipo">Certificación</span>
-                    <div>
-                        <h6 class="cert-titulo">HCSA-CCTV · Hikvision Certified Security Associate</h6>
-                        <p class="cert-emisor">HIKVISION · Octubre 2022</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Yamith RomeroHikVision.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
-                </article>
-                <article class="cert-item" data-tipo="certificacion">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-life-preserver"></i></div>
-                    <span class="cert-tipo">Certificación</span>
-                    <div>
-                        <h6 class="cert-titulo">Salvamento acuático</h6>
-                        <p class="cert-emisor">Grupo Latinoamericano de Emergencias (GLEM) · Febrero 2024 · 60 h</p>
-                        <p class="cert-desc">RCP, OVACE, uso de DEA y rescate en piscina y mar.</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Certificaciones/Salvamento-Acuatico-GLEM-2024.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Certificado</a><a class="cert-ver" href="certificados/Certificaciones/Salvamento-Acuatico-GLEM-2024-Constancia-asistencia.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Constancia de asistencia</a></div>
-                </article>
-                <article class="cert-item" data-tipo="constancia">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-mic"></i></div>
-                    <span class="cert-tipo">Constancia</span>
-                    <div>
-                        <h6 class="cert-titulo">Ponencia · Congreso IA en la Seguridad Alimentaria</h6>
-                        <p class="cert-emisor">Universidad del Sinú, Cartagena · Octubre 2026</p>
-                        <p class="cert-desc">Ponencia oral: «Implementación de sistema inteligente para el monitoreo y optimización de procesos de apicultura en El Carmen de Bolívar». IV Congreso Internacional de Ciencias, Tecnología e Innovación.</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Ponencia-Unisinu-Seguridad-Alimentaria-2026.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><a class="cert-ver" href="proyectos/Monitoreo_Apicola_Montes_de_Maria.html"><i class="bi bi-box-arrow-up-right"></i> Ver proyecto</a></div>
-                </article>
-                <article class="cert-item" data-tipo="constancia">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-mic"></i></div>
-                    <span class="cert-tipo">Constancia</span>
-                    <div>
-                        <h6 class="cert-titulo">Ponencia · CIDEI 2025</h6>
-                        <p class="cert-emisor">Universidad Autónoma de Coahuila (México) · Octubre 2025</p>
-                        <p class="cert-desc">«Módulos didácticos para la caracterización y calibración de sensores industriales básicos».</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Ponencia-CIDEI-2025.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><!--<span class="cert-etiqueta">Internacional</span><span class="cert-etiqueta">Ponente</span>--></div>
-                </article>
-                <article class="cert-item" data-tipo="constancia">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-briefcase"></i></div>
-                    <span class="cert-tipo">Constancia laboral</span>
-                    <div>
-                        <h6 class="cert-titulo">Consultor en ingeniería de materiales</h6>
-                        <p class="cert-emisor">ONIRIS-ID · Diciembre 2024</p>
-                        <p class="cert-desc">Prototipo a escala del simulador mecánico de bote fluvial: experimentación, análisis e informe de validación.</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Constancia-Laboral-ONIRIS-ID-2024.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
-                </article>
-                <article class="cert-item" data-tipo="constancia">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-globe-americas"></i></div>
-                    <span class="cert-tipo">Constancia</span>
-                    <div>
-                        <h6 class="cert-titulo">INNOVATECNM 2024 · Etapa nacional</h6>
-                        <p class="cert-emisor">Tecnológico Nacional de México · IT Colima · Noviembre 2024</p>
-                        <p class="cert-desc">Proyecto «Robot Inteligente Basura 4.0», categoría Cambio Climático, en representación de la UAC.</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/INNOVATECNM-2024.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><!--<span class="cert-etiqueta">Internacional</span>--></div>
-                </article>
-                <article class="cert-item" data-tipo="constancia">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-globe-americas"></i></div>
-                    <span class="cert-tipo">Constancia</span>
-                    <div>
-                        <h6 class="cert-titulo">Asistente · XXII CIITI 2024</h6>
-                        <p class="cert-emisor">Universidad Abierta Interamericana (Argentina) · Septiembre 2024 · 10 h</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/CIITI-XXII-2024-UAI.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><!--<span class="cert-etiqueta">Internacional</span>--></div>
-                </article>
-                <article class="cert-item" data-tipo="constancia">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-stars"></i></div>
-                    <span class="cert-tipo">Constancia</span>
-                    <div>
-                        <h6 class="cert-titulo">Feria de la Ciencia ACS 2025</h6>
-                        <p class="cert-emisor">Anglo Colombia School · Mayo 2025</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Feria-Ciencia-ACS-2025.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
-                </article>
-                <article class="cert-item" data-tipo="constancia">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-megaphone"></i></div>
-                    <span class="cert-tipo">Constancia</span>
-                    <div>
-                        <h6 class="cert-titulo">Ponente · Feria Transformertec (II Semana TechMAN)</h6>
-                        <p class="cert-emisor">I.E. Nuestra Señora de la Candelaria · Noviembre 2023</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Ponente-TechMAN-Transformertec-2023.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><!--<span class="cert-etiqueta">Ponente</span>--></div>
-                </article>
-                <article class="cert-item" data-tipo="constancia">
-                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-person-badge"></i></div>
-                    <span class="cert-tipo">Constancia</span>
-                    <div>
-                        <h6 class="cert-titulo">Certificado de Pertenencia Indígena</h6>
-                        <p class="cert-emisor">Ministerio del Interior · Marzo 2026</p>
-                        <p class="cert-desc">Registro en el censo 2022–2025 de la Comunidad Indígena Casa Blanca, Resguardo Alta y Media Guajira.</p>
-                    </div>
-                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Pertenencia-Indigena-Resguardo-Alta-Media-Guajira-2026.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
-                </article>
-            </div>
-        </section>
-
         
         <!-- Experiencia Laboral -->
         <section id="experiencia" class="mb-5">
@@ -495,7 +386,7 @@
             <!-- Línea de tiempo (Opción C): Resumen tipo calendario + tarjetas suaves.
                  mismas reglas que en Educación (data-inicio / data-fin AAAA-MM o "actual"). -->
             <div class="estilo-a estilo-c is-collapsed">
-                <div class="tl-resumen"></div>
+                <div class="tl-resumen" data-total="Experiencia laboral"></div>
                 <ol class="tl">
                 <li class="tl-item" data-inicio="2026-05" data-fin="2026-12">
                     <div class="tl-periodo">
@@ -654,6 +545,152 @@
             <div class="comp-arbol" id="compArbol"></div>
         </section>
 
+        <!-- Certificaciones - Constancias - Menciones
+             Cada documento es un <article class="cert-item" data-tipo="...">, con data-tipo:
+             "certificacion", "constancia" o "mencion". Los contadores de los filtros se calculan solos.
+             Para enlazar el PDF, usa <a class="cert-ver" href="certificados/archivo.pdf" ...>.
+             Texto opcional: <p class="cert-desc">. Tarjeta a todo el ancho: clase "cert-item--ancho". -->
+        <section id="certificaciones" class="mb-5 cert-seccion">
+            <h2 class="section-title">Certificaciones - Constancias - Menciones</h2>
+            <div class="cert-filtros" role="group" aria-label="Filtrar por tipo">
+                <button type="button" class="cert-filtro is-activo" data-filtro="todos" aria-pressed="true">Todos <span class="cert-num"></span></button>
+                <button type="button" class="cert-filtro" data-filtro="certificacion" aria-pressed="false"><i class="bi bi-patch-check"></i> Certificaciones <span class="cert-num"></span></button>
+                <button type="button" class="cert-filtro" data-filtro="constancia" aria-pressed="false"><i class="bi bi-file-earmark-text"></i> Constancias <span class="cert-num"></span></button>
+                <button type="button" class="cert-filtro" data-filtro="mencion" aria-pressed="false"><i class="bi bi-trophy"></i> Menciones <span class="cert-num"></span></button>
+            </div>
+            <div class="cert-grid">
+                <article class="cert-item" data-tipo="mencion">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-trophy"></i></div>
+                    <span class="cert-tipo">Mención</span>
+                    <div>
+                        <h6 class="cert-titulo">Tesis meritoria · Ingeniería Mecatrónica</h6>
+                        <p class="cert-emisor">Universidad Autónoma del Caribe · 2026</p>
+                        <p class="cert-desc">«Desarrollo de módulos didácticos para la caracterización y calibración de sensores industriales».</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/GraduadoIngMecatronico/Tesis Meritoria Ing.Mecatronico.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
+                </article>
+                <article class="cert-item" data-tipo="certificacion">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-person-vcard"></i></div>
+                    <span class="cert-tipo">Certificación</span>
+                    <div>
+                        <h6 class="cert-titulo">Matrícula Profesional · Ingeniería Mecatrónica</h6>
+                        <p class="cert-emisor">COPNIA · Abril 2026</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Certificaciones/Matricula-Profesional-COPNIA.jpeg" target="_blank" rel="noopener"><i class="bi bi-file-earmark-image"></i> Ver documento</a></div>
+                </article>
+                <article class="cert-item cert-item--ancho" data-tipo="certificacion">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-c-circle"></i></div>
+                    <span class="cert-tipo">Registro de software</span>
+                    <div>
+                        <h6 class="cert-titulo">14 registros de software · Ecosistema SensoraCore</h6>
+                        <p class="cert-emisor">Dirección Nacional de Derecho de Autor (DNDA) · Octubre 2025</p>
+                        <p class="cert-desc">Coautor de los programas de instrumentación y control con microcontroladores. Titular: Universidad Autónoma del Caribe.</p>
+                    </div>
+                    <!--<details class="cert-lista">
+                        <summary>Ver los 14 programas registrados</summary>
+                        <ul><li>SENSORA_IR Steering</li><li>SENSORA_Thermoregulation</li><li>SENSORA_Gas Regulation</li><li>SENSORA_Brightness</li><li>SENSORA_Color CNY</li><li>SENSORA_Color TCS</li><li>SENSORA_Connect</li><li>SENSORA_ESP Reading</li><li>SENSORA_Simple Angle</li><li>SENSORA_Angle Arm</li><li>SENSORA_Infrared</li><li>SENSORA_Capacitive</li><li>SENSORA_Ultrasonic</li><li>SENSORA_Optical Speed</li></ul>
+                    </details>-->
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Certificaciones/Registros-Software-DNDA-SensoraCore.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><a class="cert-ver" href="proyectos/SensoraCore.html"><i class="bi bi-box-arrow-up-right"></i> Ver proyecto</a></div>
+                </article>
+                <article class="cert-item" data-tipo="certificacion">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-shield-check"></i></div>
+                    <span class="cert-tipo">Certificación</span>
+                    <div>
+                        <h6 class="cert-titulo">HCSA-CCTV · Hikvision Certified Security Associate</h6>
+                        <p class="cert-emisor">HIKVISION · Octubre 2022</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Yamith RomeroHikVision.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
+                </article>
+                <article class="cert-item" data-tipo="certificacion">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-life-preserver"></i></div>
+                    <span class="cert-tipo">Certificación</span>
+                    <div>
+                        <h6 class="cert-titulo">Salvamento acuático</h6>
+                        <p class="cert-emisor">Grupo Latinoamericano de Emergencias (GLEM) · Febrero 2024 · 60 h</p>
+                        <p class="cert-desc">RCP, OVACE, uso de DEA y rescate en piscina y mar.</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Certificaciones/Salvamento-Acuatico-GLEM-2024.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Certificado</a><a class="cert-ver" href="certificados/Certificaciones/Salvamento-Acuatico-GLEM-2024-Constancia-asistencia.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Constancia de asistencia</a></div>
+                </article>
+                <article class="cert-item" data-tipo="constancia">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-mic"></i></div>
+                    <span class="cert-tipo">Constancia</span>
+                    <div>
+                        <h6 class="cert-titulo">Ponencia · Congreso IA en la Seguridad Alimentaria</h6>
+                        <p class="cert-emisor">Universidad del Sinú, Cartagena · Octubre 2026</p>
+                        <p class="cert-desc">Ponencia oral: «Implementación de sistema inteligente para el monitoreo y optimización de procesos de apicultura en El Carmen de Bolívar». IV Congreso Internacional de Ciencias, Tecnología e Innovación.</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Ponencia-Unisinu-Seguridad-Alimentaria-2026.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><a class="cert-ver" href="proyectos/Monitoreo_Apicola_Montes_de_Maria.html"><i class="bi bi-box-arrow-up-right"></i> Ver proyecto</a></div>
+                </article>
+                <article class="cert-item" data-tipo="constancia">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-mic"></i></div>
+                    <span class="cert-tipo">Constancia</span>
+                    <div>
+                        <h6 class="cert-titulo">Ponencia · CIDEI 2025</h6>
+                        <p class="cert-emisor">Universidad Autónoma de Coahuila (México) · Octubre 2025</p>
+                        <p class="cert-desc">«Módulos didácticos para la caracterización y calibración de sensores industriales básicos».</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Ponencia-CIDEI-2025.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><!--<span class="cert-etiqueta">Internacional</span><span class="cert-etiqueta">Ponente</span>--></div>
+                </article>
+                <article class="cert-item" data-tipo="constancia">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-briefcase"></i></div>
+                    <span class="cert-tipo">Constancia laboral</span>
+                    <div>
+                        <h6 class="cert-titulo">Consultor en ingeniería de materiales</h6>
+                        <p class="cert-emisor">ONIRIS-ID · Diciembre 2024</p>
+                        <p class="cert-desc">Prototipo a escala del simulador mecánico de bote fluvial: experimentación, análisis e informe de validación.</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Constancia-Laboral-ONIRIS-ID-2024.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
+                </article>
+                <article class="cert-item" data-tipo="constancia">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-globe-americas"></i></div>
+                    <span class="cert-tipo">Constancia</span>
+                    <div>
+                        <h6 class="cert-titulo">INNOVATECNM 2024 · Etapa nacional</h6>
+                        <p class="cert-emisor">Tecnológico Nacional de México · IT Colima · Noviembre 2024</p>
+                        <p class="cert-desc">Proyecto «Robot Inteligente Basura 4.0», categoría Cambio Climático, en representación de la UAC.</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/INNOVATECNM-2024.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><!--<span class="cert-etiqueta">Internacional</span>--></div>
+                </article>
+                <article class="cert-item" data-tipo="constancia">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-globe-americas"></i></div>
+                    <span class="cert-tipo">Constancia</span>
+                    <div>
+                        <h6 class="cert-titulo">Asistente · XXII CIITI 2024</h6>
+                        <p class="cert-emisor">Universidad Abierta Interamericana (Argentina) · Septiembre 2024 · 10 h</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/CIITI-XXII-2024-UAI.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><!--<span class="cert-etiqueta">Internacional</span>--></div>
+                </article>
+                <article class="cert-item" data-tipo="constancia">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-stars"></i></div>
+                    <span class="cert-tipo">Constancia</span>
+                    <div>
+                        <h6 class="cert-titulo">Feria de la Ciencia ACS 2025</h6>
+                        <p class="cert-emisor">Anglo Colombia School · Mayo 2025</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Feria-Ciencia-ACS-2025.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
+                </article>
+                <article class="cert-item" data-tipo="constancia">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-megaphone"></i></div>
+                    <span class="cert-tipo">Constancia</span>
+                    <div>
+                        <h6 class="cert-titulo">Ponente · Feria Transformertec (II Semana TechMAN)</h6>
+                        <p class="cert-emisor">I.E. Nuestra Señora de la Candelaria · Noviembre 2023</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Ponente-TechMAN-Transformertec-2023.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a><!--<span class="cert-etiqueta">Ponente</span>--></div>
+                </article>
+                <article class="cert-item" data-tipo="constancia">
+                    <div class="cert-ico" aria-hidden="true"><i class="bi bi-person-badge"></i></div>
+                    <span class="cert-tipo">Constancia</span>
+                    <div>
+                        <h6 class="cert-titulo">Certificado de Pertenencia Indígena</h6>
+                        <p class="cert-emisor">Ministerio del Interior · Marzo 2026</p>
+                        <p class="cert-desc">Registro en el censo 2022–2025 de la Comunidad Indígena Casa Blanca, Resguardo Alta y Media Guajira.</p>
+                    </div>
+                    <div class="cert-pie"><a class="cert-ver" href="certificados/Constancias/Pertenencia-Indigena-Resguardo-Alta-Media-Guajira-2026.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Ver documento</a></div>
+                </article>
+            </div>
+        </section>
+
 
         <!-- Referencias: cada contacto es un <li class="ref-contacto">. En Profesionales se usa "Asociación"
              y en Personales "Relación". El número de contactos se calcula solo. -->
@@ -796,14 +833,7 @@
     </div>
 
     <!-- Footer -->
-    <footer class="text-center">
-        <div class="container">
-            <p class="mb-2">© 2025 Yamith Juseth Romero Aldana. Ingeniero Mecatrónico.</p>
-            <p class="mt-3 small text-white-50">
-                Publicado en GitHub Pages • Actualizado: 30 de octubre de 2025
-            </p>
-        </div>
-    </footer>
+    <footer class="text-center" data-footer="principal"></footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
@@ -821,6 +851,7 @@
             if (!frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
         });
     </script>
+    <script src="js/footers-control.js"></script>
 
 
 </body>

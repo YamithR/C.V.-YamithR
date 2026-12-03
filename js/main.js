@@ -428,6 +428,25 @@ document.addEventListener('DOMContentLoaded', function () {
             if (cuenta) cuenta.textContent = carpeta.querySelectorAll('.tl-galeria > *').length;
         });
 
+        // Meses ya cursados de un periodo (incluye inicio y fin; lo que aún no ha pasado no cuenta)
+        const mesesCursados = (ini, fin) => (ini > mesActual ? 0 : Math.min(mesActual, fin) - ini + 1);
+        // Suma automática de todos los periodos de una línea de tiempo
+        const sumarMeses = (elementos) => Array.from(elementos).reduce((suma, it) => {
+            const ini = aMeses(it.dataset.inicio);
+            const fin = it.dataset.fin === 'actual' ? mesActual : aMeses(it.dataset.fin);
+            return ini === null || fin === null ? suma : suma + mesesCursados(ini, fin);
+        }, 0);
+
+        // Perfil profesional: años de experiencia laboral redondeados hacia arriba
+        // (desde 5 meses sobrantes se cuenta un año más)
+        const expMeses = sumarMeses(document.querySelectorAll('#experiencia .tl-item'));
+        if (expMeses > 0) {
+            const anios = Math.max(1, Math.floor(expMeses / 12) + (expMeses % 12 >= 5 ? 1 : 0));
+            document.querySelectorAll('[data-exp-anios]').forEach((el) => {
+                el.textContent = anios + (anios === 1 ? ' año' : ' años');
+            });
+        }
+
         // Resumen de periodos (Estilo C)
         document.querySelectorAll('.tl-resumen').forEach((res) => {
             const contenedor = res.closest('.estilo-c, section') || res.parentElement;
@@ -465,6 +484,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
             res.innerHTML = '';
 
+            // Contador acumulado: suma de todos los periodos de esta línea de tiempo
+            const etiquetaTotal = res.dataset.total;
+            const totalMeses = sumarMeses(items.map((x) => x.elemento));
+            const totalHtml = etiquetaTotal && totalMeses > 0 ? `
+                <div class="tl-total" title="Suma automática de todos los periodos (hasta el mes actual)">
+                    <i class="bi bi-hourglass-split"></i>
+                    <span>${etiquetaTotal}:</span>
+                    <strong>${textoDuracion(totalMeses)}</strong>
+                </div>` : '';
+
             // Header interactivo con título y botón de estado
             const header = document.createElement('div');
             header.className = 'tl-resumen-header';
@@ -473,6 +502,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <i class="bi bi-bar-chart-steps"></i>
                     <span>Cronograma general</span>
                 </div>
+                ${totalHtml}
                 <div class="tl-resumen-toggle-hint">
                     <span class="tl-toggle-text">${estaColapsadoInicial ? 'Desplegar detalle' : 'Plegar detalle'}</span>
                     <i class="bi bi-chevron-down tl-toggle-icon"></i>

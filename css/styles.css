@@ -631,6 +631,33 @@ footer::before {
     gap: 0.45rem;
 }
 
+/* Contador acumulado de la línea de tiempo (suma automática de periodos) */
+.tl-resumen-header {
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+}
+
+.tl-total {
+    margin-right: auto;
+    font-size: 0.8rem;
+    color: var(--text);
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+    border: 1px solid var(--border);
+    padding: 0.18rem 0.7rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.tl-total i {
+    color: var(--bs-primary);
+}
+
+.tl-total strong {
+    font-weight: 600;
+}
+
 .tl-resumen-toggle-hint {
     font-size: 0.78rem;
     font-weight: 500;
@@ -1357,6 +1384,61 @@ footer::before {
     color: #fff;
 }
 .cert-filtro.is-activo .cert-num { background: rgba(255, 255, 255, 0.25); }
+
+/* Certificaciones desplegables: plegadas muestran una vista previa con desvanecido */
+.cert-seccion {
+    --cert-vista: 17rem;
+}
+.cert-seccion .cert-grid {
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cert-seccion.is-plegada:not(.is-corta) .cert-grid {
+    max-height: var(--cert-vista);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.cert-plegar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.9rem auto 0;
+    border: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--bs-primary);
+    background: color-mix(in srgb, var(--bs-primary) 12%, transparent);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+.cert-plegar:hover {
+    background: color-mix(in srgb, var(--bs-primary) 22%, transparent);
+}
+.cert-plegar:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+}
+.cert-plegar .cert-num {
+    font-size: 0.75rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bs-primary) 18%, transparent);
+}
+.cert-seccion.is-corta .cert-plegar {
+    display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cert-seccion .cert-grid { transition: none; }
+}
+
+/* Perfil profesional: mismos botones de píldora que los filtros de certificaciones
+   (Bootstrap marca la pestaña elegida con .active) */
+.perfil-filtros .cert-filtro.active {
+    background: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: #fff;
+}
 
 .cert-grid {
     display: grid;

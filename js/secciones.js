@@ -257,6 +257,60 @@ function iniciarCertificaciones() {
     if (!seccion) return;
     const items = Array.from(seccion.querySelectorAll('.cert-item'));
     const botones = Array.from(seccion.querySelectorAll('.cert-filtro'));
+    const grid = seccion.querySelector('.cert-grid');
+
+    // ----- Desplegable: plegada muestra una vista previa y un botón "Ver todos" -----
+    let plegar = null;
+    let ajustarPlegado = () => {};
+    if (grid) {
+        grid.id = grid.id || 'certGrid';
+        plegar = document.createElement('button');
+        plegar.type = 'button';
+        plegar.className = 'cert-plegar';
+        plegar.setAttribute('aria-controls', grid.id);
+        grid.insertAdjacentElement('afterend', plegar);
+
+        const visibles = () => items.filter((i) => !i.classList.contains('is-oculto')).length;
+        const estaPlegada = () => seccion.classList.contains('is-plegada');
+        const pintarBoton = () => {
+            const plegada = estaPlegada();
+            plegar.setAttribute('aria-expanded', plegada ? 'false' : 'true');
+            plegar.innerHTML = plegada
+                ? `<span>Ver todos</span> <span class="cert-num">${visibles()}</span> <i class="bi bi-chevron-down"></i>`
+                : '<span>Mostrar menos</span> <i class="bi bi-chevron-up"></i>';
+        };
+
+        // Si el contenido cabe en la vista previa, no hace falta plegar
+        ajustarPlegado = () => {
+            const alto = parseFloat(getComputedStyle(seccion).getPropertyValue('--cert-vista')) * 16 || 272;
+            const cabe = grid.scrollHeight <= alto + 24;
+            seccion.classList.toggle('is-corta', cabe);
+            pintarBoton();
+        };
+
+        const abrir = () => {
+            grid.style.maxHeight = grid.scrollHeight + 'px';
+            seccion.classList.remove('is-plegada');
+            const fin = () => { if (!estaPlegada()) grid.style.maxHeight = 'none'; };
+            if (reducirMovimiento()) fin(); else grid.addEventListener('transitionend', fin, { once: true });
+            pintarBoton();
+        };
+        const cerrar = () => {
+            grid.style.maxHeight = grid.scrollHeight + 'px';
+            void grid.offsetHeight; // fija la altura actual para que la transición arranque desde ahí
+            seccion.classList.add('is-plegada');
+            grid.style.maxHeight = '';
+            pintarBoton();
+            // Si el inicio de la sección quedó arriba de la pantalla, vuelve a él
+            const top = seccion.getBoundingClientRect().top;
+            if (top < 0) seccion.scrollIntoView({ behavior: reducirMovimiento() ? 'auto' : 'smooth', block: 'start' });
+        };
+
+        plegar.addEventListener('click', () => (estaPlegada() ? abrir() : cerrar()));
+        seccion.classList.add('is-plegada');
+        ajustarPlegado();
+        window.addEventListener('resize', ajustarPlegado);
+    }
 
     botones.forEach((btn) => {
         const filtro = btn.dataset.filtro;
@@ -274,6 +328,7 @@ function iniciarCertificaciones() {
                     item.classList.add('is-entrando');
                 }
             });
+            ajustarPlegado();
         });
     });
 }
