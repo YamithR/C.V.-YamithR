@@ -2108,3 +2108,156 @@ footer::before {
     .ref-dir.is-animado .ref-contacto { opacity: 1; transform: none; }
     .ref-detalle, .ref-flecha { transition: none; }
 }
+
+/* =====================================================================
+   PREVIEWS de los botones del encabezado (js/previews.js)
+   ===================================================================== */
+.pv-capa {
+    --pv-bg: #ffffff;
+    --pv-txt: #1f2937;
+    --pv-suave: #6b7280;
+    --pv-borde: #e5e7eb;
+    --pv-fondo2: #f3f4f6;
+    position: absolute;
+    z-index: 1040;               /* sobre el contenido y la navbar (1030), bajo los modales de Bootstrap (1050+) */
+    display: none;
+    width: 300px;
+    max-width: calc(100vw - 20px);
+    text-align: left;
+    color: var(--pv-txt);
+    background: var(--pv-bg);
+    border: 1px solid var(--pv-borde);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.12);
+    pointer-events: none;        /* solo informativa: los clics pasan a lo que hay debajo */
+}
+[data-theme="dark"] .pv-capa {
+    --pv-bg: #1e293b;
+    --pv-txt: #e2e8f0;
+    --pv-suave: #94a3b8;
+    --pv-borde: #334155;
+    --pv-fondo2: #0f172a;
+}
+.pv-capa.is-visible { display: block; animation: pv-entrar 0.12s ease-out; }
+@keyframes pv-entrar { from { opacity: 0; transform: translateY(-4px); } }
+.pv-capa.is-arriba { animation-name: pv-entrar-arriba; }
+@keyframes pv-entrar-arriba { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .pv-capa.is-visible { animation: none; } }
+
+.pv-flecha {
+    position: absolute;
+    top: -7px;
+    width: 12px; height: 12px;
+    margin-left: -6px;
+    background: var(--pv-bg);
+    border-left: 1px solid var(--pv-borde);
+    border-top: 1px solid var(--pv-borde);
+    transform: rotate(45deg);
+}
+.pv-capa.is-arriba .pv-flecha { top: auto; bottom: -7px; transform: rotate(225deg); }
+
+.pv { padding: 14px 16px 12px; font-size: 0.85rem; line-height: 1.35; }
+.pv[hidden] { display: none; }
+
+.pv-marca {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; color: var(--pv-suave);
+    margin-bottom: 10px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pv-marca i { font-size: 0.95rem; color: var(--pv-color, var(--pv-txt)); }
+
+.pv-cab { display: flex; align-items: center; gap: 12px; }
+.pv-cab-txt { display: flex; flex-direction: column; min-width: 0; }
+.pv-avatar, .pv-avatar-tema {
+    width: 52px; height: 52px; flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--pv-fondo2);
+}
+.pv-avatar-tema { position: relative; overflow: hidden; }
+.pv-avatar-tema .pv-avatar { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pv-titulo { font-size: 0.98rem; font-weight: 700; line-height: 1.2; }
+.pv-sub { color: var(--pv-suave); font-size: 0.8rem; }
+.pv-meta { color: var(--pv-suave); font-size: 0.76rem; margin-top: 2px; }
+.pv-texto { margin: 10px 0 0; font-size: 0.8rem; }
+
+.pv-datos { display: flex; gap: 16px; margin-top: 12px; }
+.pv-dato { display: flex; align-items: baseline; gap: 4px; color: var(--pv-suave); font-size: 0.76rem; }
+.pv-dato b { color: var(--pv-txt); font-size: 0.95rem; }
+
+.pv-seccion { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--pv-borde); }
+.pv-seccion[hidden] { display: none; }
+.pv-seccion-tit {
+    display: block; margin-bottom: 6px;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--pv-suave);
+}
+
+.pv-repos { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.pv-repo-fila { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pv-repo-fila i { color: var(--pv-suave); }
+.pv-repo-nombre { font-weight: 600; color: var(--pv-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-repo-leng {
+    margin-left: auto; flex: none;
+    font-size: 0.68rem; padding: 1px 7px; border-radius: 99px;
+    background: var(--pv-fondo2); color: var(--pv-suave);
+}
+.pv-repo-desc { display: block; margin: 2px 0 0 20px; font-size: 0.74rem; color: var(--pv-suave); }
+
+.pv-orcid-logo {
+    width: 52px; height: 52px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: #a6ce39; color: #fff;
+    font-weight: 700; font-size: 1.25rem;
+}
+.pv-filas { display: grid; gap: 6px; margin-top: 12px; }
+.pv-fila { display: flex; gap: 8px; align-items: flex-start; font-size: 0.8rem; }
+.pv-fila i { color: var(--pv-suave); margin-top: 1px; }
+.pv-fila > span, .pv-personas li { display: flex; flex-direction: column; }
+.pv-rol { color: var(--pv-suave); font-size: 0.75rem; }
+.pv-pub { display: flex; flex-direction: column; gap: 2px; font-size: 0.8rem; }
+.pv-pub-anio { color: var(--pv-suave); font-size: 0.74rem; }
+
+.pv-cv-hoja {
+    height: 230px; overflow: hidden;
+    border: 1px solid var(--pv-borde); border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    -webkit-mask-image: linear-gradient(#000 75%, transparent);
+            mask-image: linear-gradient(#000 75%, transparent);
+}
+.pv-cv-img { display: block; width: 100%; height: auto; }
+.pv-cv-info { margin-top: 8px; color: var(--pv-suave); font-size: 0.78rem; }
+
+.pv-net-cab { display: flex; align-items: center; gap: 12px; }
+.pv-caras { display: flex; }
+.pv-cara {
+    width: 40px; height: 40px; flex: none;
+    border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--pv-bg);
+}
+.pv-cara + .pv-cara { margin-left: -12px; }
+.pv-cara-ini { display: grid; place-items: center; color: #fff; font-size: 0.8rem; font-weight: 700; }
+.pv-personas { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.8rem; }
+
+.pv-pie {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 12px; padding-top: 9px;
+    border-top: 1px solid var(--pv-borde);
+    font-size: 0.76rem; font-weight: 600;
+    color: var(--pv-color, var(--bs-primary));
+}
+
+/* Color de marca de cada tarjeta */
+.pv-linkedin { --pv-color: #0a66c2; }
+.pv-github   { --pv-color: #8250df; }
+.pv-orcid    { --pv-color: #6b8e23; }
+.pv-cv       { --pv-color: #dc2626; }
+.pv-net      { --pv-color: #0f766e; }
+[data-theme="dark"] .pv-linkedin { --pv-color: #4da3ff; }
+[data-theme="dark"] .pv-github   { --pv-color: #b48cf2; }
+[data-theme="dark"] .pv-orcid    { --pv-color: #a6ce39; }
+[data-theme="dark"] .pv-cv       { --pv-color: #f87171; }
+[data-theme="dark"] .pv-net      { --pv-color: #2dd4bf; }

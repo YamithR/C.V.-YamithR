@@ -17,7 +17,7 @@
 const contactosRed = [
     // --- Conjunto 1 ---
     {
-        nombre: 'Lilan Shanoa Lubo Vazquez',
+        nombre: 'Lilán Shanoa Lubo Vásquez',
         profesion: 'Abogada',
         especialidad: 'Derecho administrativo',
         ambito: 'Derecho',
@@ -35,59 +35,20 @@ const contactosRed = [
         fotoJuntos: 'assets/img/Networking/Mateo-y-Yamith.jpg',
         enlace: 'https://theo272004.github.io/mi-cv-web/'
     },
+    {
+        nombre: 'Edgar J. Guerrero R.',
+        profesion: 'Negocios Internacionales',
+        especialidad: 'Logística',
+        ambito: 'Operaciones Portuarias',
+        color: '#0f766e',
+        foto: 'assets/img/Networking/Edgar.jpg',
+        fotoJuntos: 'assets/img/Networking/Edgar-y-Yamith.jpg',
+        enlace: 'https://www.linkedin.com/in/edgard-javier-guerrero-romero/'
+    }
+
+
     /*
     // --- Ejemplos: reemplaza nombre (y añade foto / fotoJuntos / enlace cuando las tengas) ---
-    {
-        nombre: 'Nombre del contacto',
-        profesion: 'Ingeniero mecánico',
-        especialidad: 'Gerencia de proyectos',
-        ambito: 'Ingeniería',
-        color: '#1d4ed8'
-    },
-    {
-        nombre: 'Nombre del contacto',
-        profesion: 'Médico',
-        especialidad: 'Interculturalidad',
-        ambito: 'Salud',
-        color: '#0f766e'
-    },
-    // --- Conjunto 2 ---
-    {
-        nombre: 'Nombre del contacto',
-        profesion: 'Docente',
-        especialidad: 'Educación STEM',
-        ambito: 'Educación',
-        color: '#6d28d9'
-    },
-    {
-        nombre: 'Nombre del contacto',
-        profesion: 'Arquitecto',
-        especialidad: 'Diseño sostenible',
-        ambito: 'Arquitectura',
-        color: '#dc2626'
-    },
-    {
-        nombre: 'Nombre del contacto',
-        profesion: 'Ingeniero electrónico',
-        especialidad: 'Robótica',
-        ambito: 'Tecnología',
-        color: '#0e7490'
-    },
-    // --- Conjunto 3 ---
-    {
-        nombre: 'Nombre del contacto',
-        profesion: 'Contador',
-        especialidad: 'Finanzas para proyectos',
-        ambito: 'Finanzas',
-        color: '#854d0e'
-    },
-    {
-        nombre: 'Nombre del contacto',
-        profesion: 'Diseñador industrial',
-        especialidad: 'Impresión 3D',
-        ambito: 'Diseño',
-        color: '#be185d'
-    },
     {
         nombre: 'Nombre del contacto',
         profesion: 'Agrónomo',
@@ -98,7 +59,7 @@ const contactosRed = [
 ];
 
 // Cuántos contactos se muestran a la vez
-const contactosPorConjunto = 2;
+const contactosPorConjunto = 3;
 
 (function iniciarNetworking() {
     const boton = document.getElementById('netBoton');
